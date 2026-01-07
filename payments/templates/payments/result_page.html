@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Payment Status</title>
+</head>
+
+<body>
+    <h2>Payment Created</h2>
+
+    <p><strong>Payment ID:</strong> {{ payment.id }}</p>
+    <p><strong>Status:</strong> {{ payment.status }}</p>
+
+    <form method="post" action="/pay/{{ payment.id }}/confirm/">
+        {% csrf_token %}
+        <button type="submit">Confirm Payment</button>
+    </form>
+
+    <br>
+    <a href="/">Create another payment</a>
+</body>
+
+</html>
