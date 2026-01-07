@@ -2,6 +2,9 @@ version: "3.9"
 
 services:
   payment-app:
-    build: .
+    image: yourdockerhubusername/devops-payment:latest  # Use Jenkins-built image
     ports:
       - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=project3.settings
+    restart: always
